@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Leko's Pomodoro">
+  <title>Leko's Pomodoro</title>
+  <style>
+    :root {
+      --bg-base: #0B0D11;
+      --bg-panel: #13161D;
+      --bg-elevated: #1A1F29;
+      --bg-input: #0E1117;
+      --border: #262C38;
+      --text-main: #F3F4F6;
+      --text-sub: #9CA3AF;
+      --accent: #3B82F6;
+      --green: #10B981;
+      --amber: #F59E0B;
+      --red: #EF4444;
+    }
+
+    html.light {
+      --bg-base: #F4F6F9;
+      --bg-panel: #FFFFFF;
+      --bg-elevated: #F8FAFC;
+      --bg-input: #F1F5F9;
+      --border: #CBD5E1;
+      --text-main: #0F172A;
+      --text-sub: #475569;
+    }
+
+    * {
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrapper {
+      min-height: 100%;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      padding: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* TOPO */
+    .top-bar {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-right: 10px;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .clock-text {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin: 2px 0 0 0;
+    }
+
+    .top-actions {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    /* PAINEL CENTRAL */
+    .main-card {
+      -webkit-flex: 1;
+      flex: 1;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    .mode-bar {
+      display: -webkit-flex;
+      display: flex;
+      background-color: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px;
+      margin-bottom: 24px;
+    }
+
+    .btn-mode {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+
+    .btn-mode:last-child { margin-right: 0; }
+
+    .btn-mode.active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .timer-display {
+      font-size: 128px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 3px;
+      font-variant-numeric: tabular-nums;
+      margin: 10px 0 24px 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .progress-track {
+      width: 100%;
+      max-width: 520px;
+      height: 8px;
+      background-color: var(--bg-base);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background-color: var(--accent);
+      -webkit-transition: width 0.4s linear;
+      transition: width 0.4s linear;
+    }
+
+    .controls {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    .btn:last-child { margin-right: 0; }
+    .btn:active { opacity: 0.75; }
+
+    .btn-big {
+      padding: 18px 42px;
+      font-size: 20px;
+      border-radius: 14px;
+      min-width: 180px;
+    }
+
+    .btn-start {
+      background-color: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    .btn-pause {
+      background-color: var(--amber);
+      border-color: var(--amber);
+      color: #0B0D11;
+    }
+
+    /* CAMPO DE FOCO ATUAL */
+    .focus-box {
+      width: 100%;
+      max-width: 520px;
+      margin-bottom: 18px;
+    }
+
+    .focus-input {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 16px;
+      text-align: center;
+      -webkit-appearance: none;
+    }
+
+    /* RODAPÉ DE CICLOS */
+    .stats-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    .cycle-badge {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin: 0 10px;
+    }
+
+    /* PAINEL DE AJUSTE DE TEMPOS */
+    .settings-box {
+      display: none;
+      width: 100%;
+      max-width: 520px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+    }
+
+    .settings-box.open {
+      display: -webkit-flex;
+      display: flex;
+    }
+
+    .set-item {
+      margin: 6px 10px;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .set-item input {
+      width: 62px;
+      padding: 8px;
+      margin-left: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      font-size: 15px;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .timer-display { font-size: 86px; }
+      .btn-big { padding: 14px 28px; min-width: 140px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">P</div>
+        <div>
+          <h1 class="brand-name">Leko's Pomodoro</h1>
+          <p id="clockText" class="clock-text">--:--</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnMute" class="btn" onclick="toggleMute()">Som: On</button>
+        <button class="btn" onclick="toggleSettings()">⚙ Tempos</button>
+        <button class="btn" onclick="toggleTheme()" title="Tema Claro/Escuro">◐</button>
+      </div>
+    </div>
+
+    <div class="main-card">
+      <div class="mode-bar">
+        <button id="m-focus" class="btn-mode active" onclick="setMode('focus')">Foco</button>
+        <button id="m-short" class="btn-mode" onclick="setMode('short')">Pausa Curta</button>
+        <button id="m-long" class="btn-mode" onclick="setMode('long')">Pausa Longa</button>
+      </div>
+
+      <div id="timerDisplay" class="timer-display">25:00</div>
+
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div class="controls">
+        <button id="btnStartPause" class="btn btn-big btn-start" onclick="toggleTimer()">Iniciar</button>
+        <button class="btn btn-big" style="min-width:120px; padding:18px 24px;" onclick="resetTimer()">Reiniciar</button>
+      </div>
+
+      <div class="focus-box">
+        <input id="focusInput" class="focus-input" type="text" placeholder="No que você está focado agora?" oninput="saveFocusText(this.value)">
+      </div>
+
+      <div class="stats-row">
+        <span>Ciclos concluídos hoje:</span>
+        <span id="cycleCount" class="cycle-badge">0</span>
+        <button class="btn" style="padding:5px 10px; font-size:12px;" onclick="resetCycles()">Zerar</button>
+      </div>
+
+      <div id="settingsBox" class="settings-box">
+        <div class="set-item">Foco <input id="cfgFocus" type="number" min="1" max="120" value="25"></div>
+        <div class="set-item">Curta <input id="cfgShort" type="number" min="1" max="60" value="5"></div>
+        <div class="set-item">Longa <input id="cfgLong" type="number" min="1" max="60" value="15"></div>
+        <button class="btn btn-start" style="padding:9px 16px; margin:6px;" onclick="saveSettings()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var KEYS = {
+      CFG: 'lekos_pomo_cfg_v1',
+      CYCLES: 'lekos_pomo_cycles_v1',
+      FOCUS_TXT: 'lekos_pomo_focus_v1',
+      THEME: 'lekos_pomo_theme_v1',
+      MUTE: 'lekos_pomo_mute_v1'
+    };
+
+    function loadJSON(k, fb) {
+      try {
+        var r = localStorage.getItem(k);
+        return r ? JSON.parse(r) : fb;
+      } catch (e) { return fb; }
+    }
+
+    function saveJSON(k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+    }
+
+    function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+    function getTodayISO() {
+      var d = new Date();
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+
+    // Relógio
+    var dias = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    var meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+    function updateClock() {
+      var d = new Date();
+      document.getElementById('clockText').textContent =
+        dias[d.getDay()] + ', ' + d.getDate() + ' ' + meses[d.getMonth()] + ' • ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    // Estado
+    var cfg = loadJSON(KEYS.CFG, { focus: 25, short: 5, long: 15 });
+    var cycleData = loadJSON(KEYS.CYCLES, { date: getTodayISO(), count: 0 });
+    if (cycleData.date !== getTodayISO()) {
+      cycleData = { date: getTodayISO(), count: 0 };
+      saveJSON(KEYS.CYCLES, cycleData);
+    }
+
+    var isMuted = localStorage.getItem(KEYS.MUTE) === '1';
+    var mode = 'focus';
+    var totalSeconds = cfg.focus * 60;
+    var timeLeft = totalSeconds;
+    var intervalId = null;
+    var running = false;
+    var audioCtx = null;
+
+    // Inicializar UI
+    document.getElementById('cfgFocus').value = cfg.focus;
+    document.getElementById('cfgShort').value = cfg.short;
+    document.getElementById('cfgLong').value = cfg.long;
+    document.getElementById('cycleCount').textContent = cycleData.count;
+    document.getElementById('focusInput').value = localStorage.getItem(KEYS.FOCUS_TXT) || '';
+    document.getElementById('btnMute').textContent = isMuted ? 'Som: Off' : 'Som: On';
+    if (localStorage.getItem(KEYS.THEME) === 'light') document.documentElement.className = 'light';
+
+    function unlockAudio() {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC && !audioCtx) audioCtx = new AC();
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+    }
+
+    function playBeep() {
+      if (isMuted || !audioCtx) return;
+      try {
+        for (var i = 0; i < 3; i++) {
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 880;
+          gain.gain.value = 0.25;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          var t0 = audioCtx.currentTime + (i * 0.35);
+          osc.start(t0);
+          osc.stop(t0 + 0.2);
+        }
+      } catch (e) {}
+    }
+
+    function renderTimer() {
+      var m = Math.floor(timeLeft / 60);
+      var s = timeLeft % 60;
+      document.getElementById('timerDisplay').textContent = pad2(m) + ':' + pad2(s);
+      var pct = totalSeconds > 0 ? (timeLeft / totalSeconds) * 100 : 0;
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function setMode(newMode) {
+      stopTimer();
+      mode = newMode;
+      totalSeconds = cfg[mode] * 60;
+      timeLeft = totalSeconds;
+
+      document.getElementById('m-focus').className = 'btn-mode' + (mode === 'focus' ? ' active' : '');
+      document.getElementById('m-short').className = 'btn-mode' + (mode === 'short' ? ' active' : '');
+      document.getElementById('m-long').className = 'btn-mode' + (mode === 'long' ? ' active' : '');
+
+      var fill = document.getElementById('progressFill');
+      fill.style.backgroundColor = mode === 'focus' ? 'var(--accent)' : 'var(--green)';
+      renderTimer();
+    }
+
+    function toggleTimer() {
+      unlockAudio();
+      if (running) {
+        stopTimer();
+      } else {
+        running = true;
+        var btn = document.getElementById('btnStartPause');
+        btn.textContent = 'Pausar';
+        btn.className = 'btn btn-big btn-pause';
+
+        intervalId = setInterval(function() {
+          if (timeLeft > 0) {
+            timeLeft--;
+            renderTimer();
+          } else {
+            stopTimer();
+            playBeep();
+            if (mode === 'focus') {
+              cycleData.count++;
+              saveJSON(KEYS.CYCLES, cycleData);
+              document.getElementById('cycleCount').textContent = cycleData.count;
+            }
+            alert(mode === 'focus' ? 'Ciclo de foco concluído! Hora da pausa.' : 'Pausa finalizada! Vamos voltar ao foco.');
+          }
+        }, 1000);
+      }
+    }
+
+    function stopTimer() {
+      if (intervalId) { clearInterval(intervalId); intervalId = null; }
+      running = false;
+      var btn = document.getElementById('btnStartPause');
+      btn.textContent = 'Iniciar';
+      btn.className = 'btn btn-big btn-start';
+    }
+
+    function resetTimer() {
+      stopTimer();
+      timeLeft = totalSeconds;
+      renderTimer();
+    }
+
+    function toggleSettings() {
+      var box = document.getElementById('settingsBox');
+      box.className = box.className.indexOf('open') !== -1 ? 'settings-box' : 'settings-box open';
+    }
+
+    function saveSettings() {
+      cfg.focus = parseInt(document.getElementById('cfgFocus').value, 10) || 25;
+      cfg.short = parseInt(document.getElementById('cfgShort').value, 10) || 5;
+      cfg.long = parseInt(document.getElementById('cfgLong').value, 10) || 15;
+      saveJSON(KEYS.CFG, cfg);
+      toggleSettings();
+      setMode(mode);
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      localStorage.setItem(KEYS.MUTE, isMuted ? '1' : '0');
+      document.getElementById('btnMute').textContent = isMuted ? 'Som: Off' : 'Som: On';
+    }
+
+    function toggleTheme() {
+      var isLight = document.documentElement.className === 'light';
+      document.documentElement.className = isLight ? '' : 'light';
+      localStorage.setItem(KEYS.THEME, isLight ? 'dark' : 'light');
+    }
+
+    function saveFocusText(val) {
+      try { localStorage.setItem(KEYS.FOCUS_TXT, val); } catch (e) {}
+    }
+
+    function resetCycles() {
+      cycleData = { date: getTodayISO(), count: 0 };
+      saveJSON(KEYS.CYCLES, cycleData);
+      document.getElementById('cycleCount').textContent = '0';
+    }
+
+    renderTimer();
+  </script>
+</body>
+</html>
