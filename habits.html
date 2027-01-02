@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Leko's Habits">
+<title>Leko's Habits</title>
+<link rel="apple-touch-icon" href="icon-habits.jpeg">
+<style>
+:root {
+  --bg-base: #0B0D11;
+  --bg-panel: #13161D;
+  --bg-elevated: #1A1F29;
+  --bg-input: #0E1117;
+  --border: #262C38;
+  --text-main: #E5E7EB;
+  --text-sub: #9CA3AF;
+  --text-muted: #6B7280;
+  --emerald: #10B981;
+  --emerald-soft: rgba(16, 185, 129, 0.16);
+  --amber: #F59E0B;
+  --amber-soft: rgba(245, 158, 11, 0.16);
+  --blue: #3B82F6;
+  --violet: #8B5CF6;
+  --rose: #F43F5E;
+  --cyan: #06B6D4;
+}
+
+html.light {
+  --bg-base: #F4F6F9;
+  --bg-panel: #FFFFFF;
+  --bg-elevated: #F8FAFC;
+  --bg-input: #F1F5F9;
+  --border: #CBD5E1;
+  --text-main: #0F172A;
+  --text-sub: #475569;
+  --text-muted: #64748B;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --amber-soft: rgba(245, 158, 11, 0.14);
+}
+
+* {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HEADER */
+header {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.brand {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--emerald);
+  color: var(--emerald);
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 17px;
+  margin-right: 10px;
+}
+
+.brand-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 2px 0 0 0;
+}
+
+.header-actions {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+
+/* BOTÕES */
+.btn {
+  border: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 6px;
+  margin-bottom: 4px;
+}
+
+.btn:last-child { margin-right: 0; }
+.btn:active { opacity: 0.72; }
+
+.btn-primary {
+  background-color: var(--emerald);
+  border-color: var(--emerald);
+  color: #06130E;
+}
+
+.btn-danger {
+  background-color: transparent;
+  border-color: rgba(244, 63, 94, 0.45);
+  color: var(--rose);
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+/* MAIN */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin-left: -7px;
+  margin-right: -7px;
+}
+
+.col-3 {
+  width: 33.333%;
+  padding: 0 7px;
+  margin-bottom: 12px;
+}
+
+.flex-between {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+
+.flex-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+}
+
+/* CARDS DE RESUMO */
+.stat-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  height: 100%;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-sub);
+  margin: 0 0 6px 0;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.stat-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 6px 0 0 0;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--bg-base);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--emerald);
+  -webkit-transition: width 0.3s ease;
+  transition: width 0.3s ease;
+}
+
+/* ABAS DE VISÃO */
+.view-bar {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.tabs {
+  display: -webkit-flex;
+  display: flex;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 6px;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-sub);
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background-color: var(--bg-elevated);
+  color: var(--emerald);
+  border: 1px solid var(--border);
+}
+
+/* LISTA / GRADE SEMANAL */
+.habit-header-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  padding: 6px 12px 10px 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.habit-info-col {
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 190px;
+  padding-right: 10px;
+}
+
+.days-grid {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+}
+
+.day-col {
+  width: 48px;
+  text-align: center;
+  margin-left: 6px;
+}
+
+.day-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-sub);
+  text-transform: uppercase;
+}
+
+.day-num {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.day-col.is-today .day-name,
+.day-col.is-today .day-num {
+  color: var(--emerald);
+  font-weight: 800;
+}
+
+.habit-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--emerald);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.habit-emoji {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-right: 11px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.habit-name {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  cursor: pointer;
+}
+
+.habit-meta {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-align-items: center;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-sub);
+}
+
+.streak-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  margin-right: 6px;
+}
+
+.streak-pill.hot {
+  background-color: var(--amber-soft);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: var(--amber);
+}
+
+.check-cell {
+  width: 48px;
+  height: 44px;
+  margin-left: 6px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background-color: var(--bg-panel);
+  color: transparent;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  -webkit-transition: transform 0.12s ease, background-color 0.15s ease;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.check-cell:active {
+  -webkit-transform: scale(0.9);
+  transform: scale(0.9);
+}
+
+.check-cell.today-cell {
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+.check-cell.done {
+  color: #06130E;
+  border-color: transparent;
+}
+
+.check-cell.future {
+  opacity: 0.35;
+}
+
+/* MAPA DE CALOR (28 DIAS) */
+.heat-grid {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin: 0 -4px;
+}
+
+.heat-cell-wrap {
+  width: 14.285%;
+  padding: 4px;
+}
+
+.heat-cell {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  padding: 10px 6px;
+  text-align: center;
+  min-height: 64px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-justify-content: center;
+  justify-content: center;
+}
+
+.heat-cell.lv1 { background-color: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.35); }
+.heat-cell.lv2 { background-color: rgba(16, 185, 129, 0.48); border-color: rgba(16, 185, 129, 0.65); }
+.heat-cell.lv3 { background-color: rgba(16, 185, 129, 0.85); border-color: var(--emerald); color: #06130E; }
+.heat-cell.is-today { box-shadow: inset 0 0 0 2px var(--amber); }
+
+.heat-date { font-size: 11px; font-weight: 700; opacity: 0.85; }
+.heat-pct { font-size: 14px; font-weight: 800; margin-top: 3px; }
+
+.mini-bars {
+  margin-top: 14px;
+}
+
+.mini-bar-row {
+  margin-bottom: 10px;
+}
+
+/* MODAIS */
+.backdrop {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.68);
+  z-index: 40;
+}
+
+.backdrop.open { display: block; }
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 50%; left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  width: 92%;
+  max-width: 460px;
+  max-height: 90%;
+  overflow-y: auto;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  z-index: 50;
+}
+
+.modal.open { display: block; }
+
+.form-group { margin-bottom: 14px; }
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-sub);
+  margin-bottom: 6px;
+}
+
+.input {
+  width: 100%;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-family: inherit;
+  -webkit-appearance: none;
+}
+
+.picker-grid {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+
+.emoji-opt {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  font-size: 20px;
+  margin: 0 6px 6px 0;
+  cursor: pointer;
+}
+
+.emoji-opt.selected {
+  border-color: var(--emerald);
+  background-color: var(--emerald-soft);
+}
+
+.color-opt {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  margin: 0 8px 6px 0;
+  cursor: pointer;
+}
+
+.color-opt.selected {
+  border-color: var(--text-main);
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--emerald);
+  color: var(--text-main);
+  padding: 10px 18px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 60;
+  display: none;
+}
+
+.toast.show { display: block; }
+
+/* RESPONSIVO PARA RETRATO NO IPAD */
+@media (max-width: 760px) {
+  .col-3 { width: 100%; }
+  .habit-header-row { display: none; }
+  .habit-row {
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-align-items: stretch;
+    align-items: stretch;
+  }
+  .habit-info-col {
+    margin-bottom: 12px;
+    padding-right: 0;
+  }
+  .days-grid {
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+  }
+  .check-cell {
+    width: 13%;
+    margin-left: 0;
+    height: 44px;
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">H</div>
+      <div>
+        <h1 class="brand-title">Leko's Habits</h1>
+        <p id="clockText" class="brand-sub">--</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btnMute" class="btn" onclick="toggleMute()">Som: On</button>
+      <button class="btn" onclick="toggleTheme()" title="Tema Claro/Escuro">◐</button>
+      <button class="btn" onclick="openDataModal()">Backup</button>
+      <button class="btn btn-primary" onclick="openHabitModal(null)">+ Novo Hábito</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- CARDS DE RESUMO -->
+  <div class="row">
+    <div class="col-3">
+      <div class="stat-card">
+        <p class="stat-label">Progresso de Hoje</p>
+        <p id="statTodayPct" class="stat-value" style="color: var(--emerald);">0%</p>
+        <div class="progress-track">
+          <div id="todayProgressFill" class="progress-fill"></div>
+        </div>
+        <p id="statTodayDetail" class="stat-sub">0 de 0 concluídos</p>
+      </div>
+    </div>
+    <div class="col-3">
+      <div class="stat-card">
+        <p class="stat-label">Maior Sequência Ativa</p>
+        <p id="statBestStreak" class="stat-value" style="color: var(--amber);">0 dias</p>
+        <p id="statStreakHabit" class="stat-sub">Complete hábitos para acender a chama</p>
+      </div>
+    </div>
+    <div class="col-3">
+      <div class="stat-card">
+        <p class="stat-label">Constância (Últimos 7 dias)</p>
+        <p id="statWeekAvg" class="stat-value">0%</p>
+        <p id="statTotalChecks" class="stat-sub">0 marcações no histórico</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA DE VISÃO E NAVEGAÇÃO -->
+  <div class="view-bar">
+    <div class="tabs">
+      <button id="tab-week" class="tab-btn active" onclick="setView('week')">Semana</button>
+      <button id="tab-heat" class="tab-btn" onclick="setView('heat')">Mapa 28 Dias</button>
+    </div>
+    <div id="weekNav" class="flex-row">
+      <span id="weekRangeLabel" style="font-size:12px; color:var(--text-sub); margin-right:8px; font-weight:600;"></span>
+      <button class="btn btn-sm" onclick="shiftWeek(-1)">←</button>
+      <button class="btn btn-sm" onclick="shiftWeek(0)">Hoje</button>
+      <button class="btn btn-sm" onclick="shiftWeek(1)">→</button>
+    </div>
+  </div>
+
+  <!-- ÁREA PRINCIPAL -->
+  <div id="appArea"></div>
+</main>
+
+<!-- BACKDROP -->
+<div id="backdrop" class="backdrop" onclick="closeModals()"></div>
+
+<!-- MODAL CRIAR / EDITAR HÁBITO -->
+<div id="habitModal" class="modal">
+  <div class="flex-between" style="margin-bottom:14px;">
+    <h3 id="habitModalTitle" style="margin:0;">Novo Hábito</h3>
+    <button class="btn btn-sm" onclick="closeModals()">✕</button>
+  </div>
+  <form onsubmit="saveHabitForm(event)">
+    <div class="form-group">
+      <label class="form-label">Nome do Hábito *</label>
+      <input id="hName" class="input" type="text" required placeholder="Ex: Beber 2L de água, Ler 20 min...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Ícone</label>
+      <div id="emojiPicker" class="picker-grid"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Cor de Destaque</label>
+      <div id="colorPicker" class="picker-grid"></div>
+    </div>
+    <div class="flex-between" style="margin-top:16px;">
+      <div>
+        <button id="btnDeleteHabit" type="button" class="btn btn-danger" style="display:none;" onclick="deleteEditingHabit()">Excluir</button>
+      </div>
+      <div>
+        <button type="button" class="btn" onclick="closeModals()">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- MODAL BACKUP -->
+<div id="dataModal" class="modal">
+  <div class="flex-between" style="margin-bottom:12px;">
+    <h3 style="margin:0;">Backup &amp; Dados Locais</h3>
+    <button class="btn btn-sm" onclick="closeModals()">✕</button>
+  </div>
+  <p style="font-size:12px; color:var(--text-sub); margin-top:0;">
+    Seus hábitos e sequências ficam salvos apenas neste iPad. Exporte um backup em JSON de vez em quando.
+  </p>
+  <button class="btn btn-primary" style="width:100%; margin-bottom:8px;" onclick="exportJSON()">Baixar Backup (.JSON)</button>
+  <label class="btn" style="display:block; text-align:center; width:100%; margin-bottom:8px;">
+    Restaurar Backup (.JSON)
+    <input type="file" accept=".json" style="display:none;" onchange="restoreJSON(event)">
+  </label>
+  <button class="btn btn-danger" style="width:100%;" onclick="resetAllData()">Apagar Tudo</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script>
+/* =========================================================
+   LEKO'S HABITS — 100% OFFLINE & SAFARI 12.5.8 COMPATÍVEL
+   ========================================================= */
+
+var KEYS = {
+  DATA: 'lekos_habits_data_v1',
+  THEME: 'lekos_habits_theme_v1',
+  MUTE: 'lekos_habits_mute_v1'
+};
+
+var EMOJIS = ['🔥', '💧', '📚', '🏃', '🧘', '💪', '🎯', '✍️', '🎸', '🥗', '😴', '💊', '🧠', '☀️', '✅', '🚀'];
+var COLORS = ['#10B981', '#F59E0B', '#3B82F6', '#8B5CF6', '#F43F5E', '#06B6D4', '#EC4899', '#84CC16'];
+var DIAS_SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+var MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+
+var habits = [];
+var currentView = 'week';
+var weekOffset = 0;
+var editingId = null;
+var pickedEmoji = EMOJIS[0];
+var pickedColor = COLORS[0];
+var isMuted = localStorage.getItem(KEYS.MUTE) === '1';
+var audioCtx = null;
+var toastTimer = null;
+
+/* --- UTILITÁRIOS DE DATA (LOCAL, SEM ERRO DE UTC) --- */
+function pad2(n) {
+  return n < 10 ? '0' + n : '' + n;
+}
+
+function dateToISO(d) {
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+
+function isoToDate(iso) {
+  var p = iso.split('-');
+  return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+}
+
+function getTodayISO() {
+  return dateToISO(new Date());
+}
+
+function addDaysISO(iso, delta) {
+  var d = isoToDate(iso);
+  d.setDate(d.getDate() + delta);
+  return dateToISO(d);
+}
+
+function getMondayISO(offsetWeeks) {
+  var now = new Date();
+  var day = now.getDay();
+  var diff = (day === 0 ? -6 : 1 - day) + (offsetWeeks * 7);
+  var mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+  return dateToISO(mon);
+}
+
+function esc(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/* --- RELÓGIO --- */
+function updateClock() {
+  var d = new Date();
+  document.getElementById('clockText').textContent =
+    DIAS_SEMANA[d.getDay()] + ', ' + d.getDate() + ' ' + MESES[d.getMonth()] + ' • ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+updateClock();
+setInterval(updateClock, 20000);
+
+/* --- ÁUDIO (WEB AUDIO API) --- */
+function unlockAudio() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (AC && !audioCtx) audioCtx = new AC();
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  } catch (e) {}
+}
+
+function playTone(freq, dur, delay, vol) {
+  if (isMuted || !audioCtx) return;
+  try {
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.value = vol || 0.12;
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    var t0 = audioCtx.currentTime + (delay || 0);
+    osc.start(t0);
+    osc.stop(t0 + dur);
+  } catch (e) {}
+}
+
+function playCheckSound() {
+  unlockAudio();
+  playTone(587.33, 0.08, 0, 0.12);
+  playTone(880, 0.12, 0.07, 0.12);
+}
+
+function playPerfectDaySound() {
+  unlockAudio();
+  playTone(523.25, 0.1, 0, 0.14);
+  playTone(659.25, 0.1, 0.09, 0.14);
+  playTone(783.99, 0.12, 0.18, 0.14);
+  playTone(1046.5, 0.22, 0.28, 0.16);
+}
+
+function toggleMute() {
+  isMuted = !isMuted;
+  try { localStorage.setItem(KEYS.MUTE, isMuted ? '1' : '0'); } catch (e) {}
+  document.getElementById('btnMute').textContent = isMuted ? 'Som: Off' : 'Som: On';
+}
+
+/* --- TEMA --- */
+function toggleTheme() {
+  var isLight = document.documentElement.className === 'light';
+  document.documentElement.className = isLight ? '' : 'light';
+  try { localStorage.setItem(KEYS.THEME, isLight ? 'dark' : 'light'); } catch (e) {}
+}
+
+/* --- STORAGE --- */
+function loadData() {
+  try {
+    var raw = localStorage.getItem(KEYS.DATA);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.length !== undefined) {
+        habits = parsed;
+        return;
+      }
+    }
+  } catch (e) {}
+
+  // Hábitos iniciais de exemplo no primeiro uso
+  habits = [
+    { id: 'h_1', name: 'Beber 2L de Água', emoji: '💧', color: '#06B6D4', logs: {} },
+    { id: 'h_2', name: 'Ler 20 minutos', emoji: '📚', color: '#10B981', logs: {} },
+    { id: 'h_3', name: 'Exercício / Caminhada', emoji: '🏃', color: '#F59E0B', logs: {} }
+  ];
+  saveData();
+}
+
+function saveData() {
+  try {
+    localStorage.setItem(KEYS.DATA, JSON.stringify(habits));
+  } catch (e) {}
+}
+
+/* --- CÁLCULOS DE STREAK --- */
+function calcCurrentStreak(habit) {
+  var today = getTodayISO();
+  var cursor = habit.logs[today] ? today : addDaysISO(today, -1);
+  var streak = 0;
+  while (habit.logs[cursor]) {
+    streak++;
+    cursor = addDaysISO(cursor, -1);
+  }
+  return streak;
+}
+
+function calcBestStreak(habit) {
+  var dates = [];
+  for (var k in habit.logs) {
+    if (habit.logs.hasOwnProperty(k) && habit.logs[k]) {
+      dates.push(k);
+    }
+  }
+  if (dates.length === 0) return 0;
+  dates.sort();
+  var best = 1;
+  var curr = 1;
+  for (var i = 1; i < dates.length; i++) {
+    if (addDaysISO(dates[i - 1], 1) === dates[i]) {
+      curr++;
+      if (curr > best) best = curr;
+    } else {
+      curr = 1;
+    }
+  }
+  return best;
+}
+
+function countHabitLogs(habit) {
+  var total = 0;
+  for (var k in habit.logs) {
+    if (habit.logs.hasOwnProperty(k) && habit.logs[k]) total++;
+  }
+  return total;
+}
+
+/* --- TOAST --- */
+function toast(msg) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show';
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() {
+    el.className = 'toast';
+  }, 2400);
+}
+
+/* --- MARCAR / DESMARCAR HÁBITO --- */
+function toggleLog(habitId, iso) {
+  var today = getTodayISO();
+  if (iso > today) {
+    toast('Calma! Esse dia ainda não chegou.');
+    return;
+  }
+  var target = null;
+  for (var i = 0; i < habits.length; i++) {
+    if (habits[i].id === habitId) {
+      target = habits[i];
+      break;
+    }
+  }
+  if (!target) return;
+
+  if (target.logs[iso]) {
+    delete target.logs[iso];
+  } else {
+    target.logs[iso] = true;
+    // Verifica se fechou 100% de hoje
+    if (iso === today && habits.length > 0) {
+      var doneToday = 0;
+      for (var j = 0; j < habits.length; j++) {
+        if (habits[j].logs[today]) doneToday++;
+      }
+      if (doneToday === habits.length) {
+        playPerfectDaySound();
+        toast('🔥 Dia 100% concluído! Manda ver!');
+      } else {
+        playCheckSound();
+      }
+    } else {
+      playCheckSound();
+    }
+  }
+
+  saveData();
+  render();
+}
+
+/* --- RESUMO DO TOPO --- */
+function renderStats() {
+  var today = getTodayISO();
+  var totalHabits = habits.length;
+  var doneToday = 0;
+  var bestActive = 0;
+  var bestActiveName = '';
+  var totalChecks = 0;
+
+  for (var i = 0; i < totalHabits; i++) {
+    var h = habits[i];
+    if (h.logs[today]) doneToday++;
+    var st = calcCurrentStreak(h);
+    if (st > bestActive) {
+      bestActive = st;
+      bestActiveName = h.emoji + ' ' + h.name;
+    }
+    totalChecks += countHabitLogs(h);
+  }
+
+  var pctToday = totalHabits > 0 ? Math.round((doneToday / totalHabits) * 100) : 0;
+  document.getElementById('statTodayPct').textContent = pctToday + '%';
+  document.getElementById('todayProgressFill').style.width = pctToday + '%';
+
+  var detailMsg = doneToday + ' de ' + totalHabits + ' concluídos';
+  if (totalHabits > 0 && doneToday === totalHabits) detailMsg += ' • Dia Perfeito! 🔥';
+  document.getElementById('statTodayDetail').textContent = detailMsg;
+
+  document.getElementById('statBestStreak').textContent = bestActive + (bestActive === 1 ? ' dia' : ' dias');
+  document.getElementById('statStreakHabit').textContent = bestActive > 0
+    ? 'Líder: ' + bestActiveName
+    : 'Marque hoje para iniciar uma sequência';
+
+  // Média dos últimos 7 dias
+  var possible7 = totalHabits * 7;
+  var done7 = 0;
+  for (var d = 0; d < 7; d++) {
+    var iso = addDaysISO(today, -d);
+    for (var k = 0; k < totalHabits; k++) {
+      if (habits[k].logs[iso]) done7++;
+    }
+  }
+  var avg7 = possible7 > 0 ? Math.round((done7 / possible7) * 100) : 0;
+  document.getElementById('statWeekAvg').textContent = avg7 + '%';
+  document.getElementById('statTotalChecks').textContent = totalChecks + ' marcações no histórico';
+}
+
+/* --- TROCA DE VISÃO --- */
+function setView(v) {
+  currentView = v;
+  document.getElementById('tab-week').className = 'tab-btn' + (v === 'week' ? ' active' : '');
+  document.getElementById('tab-heat').className = 'tab-btn' + (v === 'heat' ? ' active' : '');
+  document.getElementById('weekNav').style.display = v === 'week' ? '-webkit-flex' : 'none';
+  if (v === 'week') document.getElementById('weekNav').style.display = 'flex';
+  render();
+}
+
+function shiftWeek(delta) {
+  if (delta === 0) weekOffset = 0;
+  else weekOffset += delta;
+  render();
+}
+
+/* --- VISÃO 1: SEMANA --- */
+function renderWeekView() {
+  var monISO = getMondayISO(weekOffset);
+  var today = getTodayISO();
+  var days = [];
+  for (var i = 0; i < 7; i++) {
+    var iso = addDaysISO(monISO, i);
+    var dt = isoToDate(iso);
+    days.push({
+      iso: iso,
+      label: DIAS_SEMANA[dt.getDay()],
+      num: pad2(dt.getDate()),
+      mes: MESES[dt.getMonth()],
+      isToday: iso === today,
+      isFuture: iso > today
+    });
+  }
+
+  document.getElementById('weekRangeLabel').textContent =
+    days[0].num + ' ' + days[0].mes + ' — ' + days[6].num + ' ' + days[6].mes;
+
+  if (habits.length === 0) {
+    return '<div class="panel" style="text-align:center; padding:36px 16px;">' +
+      '<p style="font-size:16px; font-weight:700; margin:0 0 8px 0;">Nenhum hábito cadastrado ainda</p>' +
+      '<p style="color:var(--text-sub); margin:0 0 16px 0;">Toque em "+ Novo Hábito" para montar sua rotina.</p>' +
+      '<button class="btn btn-primary" onclick="openHabitModal(null)">+ Criar Primeiro Hábito</button>' +
+      '</div>';
+  }
+
+  var html = '<div class="panel">';
+
+  // Cabeçalho dos dias
+  html += '<div class="habit-header-row">' +
+    '<div class="habit-info-col" style="font-size:12px; font-weight:700; color:var(--text-sub);">HÁBITO (toque no nome para editar)</div>' +
+    '<div class="days-grid">';
+  for (var d = 0; d < 7; d++) {
+    html += '<div class="day-col' + (days[d].isToday ? ' is-today' : '') + '">' +
+      '<div class="day-name">' + days[d].label + '</div>' +
+      '<div class="day-num">' + days[d].num + '</div>' +
+      '</div>';
+  }
+  html += '</div></div>';
+
+  // Linhas de hábitos
+  for (var hIdx = 0; hIdx < habits.length; hIdx++) {
+    var h = habits[hIdx];
+    var streak = calcCurrentStreak(h);
+    var best = calcBestStreak(h);
+
+    html += '<div class="habit-row" style="border-left-color:' + esc(h.color) + ';">' +
+      '<div class="habit-info-col">' +
+        '<div class="flex-row">' +
+          '<div class="habit-emoji" onclick="openHabitModal(\'' + h.id + '\')">' + esc(h.emoji) + '</div>' +
+          '<div style="min-width:0;">' +
+            '<p class="habit-name" onclick="openHabitModal(\'' + h.id + '\')">' + esc(h.name) + '</p>' +
+            '<div class="habit-meta">' +
+              '<span class="streak-pill' + (streak >= 3 ? ' hot' : '') + '">🔥 ' + streak + (streak === 1 ? ' dia' : ' dias') + '</span>' +
+              '<span>Recorde: ' + best + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="days-grid">';
+
+    for (var j = 0; j < 7; j++) {
+      var dayObj = days[j];
+      var isDone = !!h.logs[dayObj.iso];
+      var cls = 'check-cell';
+      if (isDone) cls += ' done';
+      if (dayObj.isToday) cls += ' today-cell';
+      if (dayObj.isFuture) cls += ' future';
+      var styleAttr = isDone ? ' style="background-color:' + esc(h.color) + ';"' : '';
+
+      html += '<button class="' + cls + '"' + styleAttr + ' onclick="toggleLog(\'' + h.id + '\', \'' + dayObj.iso + '\')" title="' + dayObj.label + ' ' + dayObj.num + '">' +
+        (isDone ? '✓' : dayObj.label.charAt(0)) +
+      '</button>';
+    }
+
+    html += '</div></div>';
+  }
+
+  html += '</div>';
+  return html;
+}
+
+/* --- VISÃO 2: MAPA DE CALOR (28 DIAS) --- */
+function renderHeatView() {
+  var today = getTodayISO();
+  var html = '<div class="panel">' +
+    '<div class="flex-between" style="margin-bottom:12px;">' +
+      '<div>' +
+        '<h3 style="margin:0; font-size:16px;">Mapa de Constância — Últimos 28 Dias</h3>' +
+        '<p style="margin:3px 0 0 0; font-size:12px; color:var(--text-sub);">Quanto mais verde o bloco, maior o percentual de hábitos concluídos naquele dia.</p>' +
+      '</div>' +
+    '</div>' +
+    '<div class="heat-grid">';
+
+  for (var i = 27; i >= 0; i--) {
+    var iso = addDaysISO(today, -i);
+    var dt = isoToDate(iso);
+    var done = 0;
+    for (var k = 0; k < habits.length; k++) {
+      if (habits[k].logs[iso]) done++;
+    }
+    var pct = habits.length > 0 ? Math.round((done / habits.length) * 100) : 0;
+    var lv = '';
+    if (pct > 0 && pct < 45) lv = ' lv1';
+    else if (pct >= 45 && pct < 85) lv = ' lv2';
+    else if (pct >= 85) lv = ' lv3';
+
+    var todayCls = iso === today ? ' is-today' : '';
+    html += '<div class="heat-cell-wrap">' +
+      '<div class="heat-cell' + lv + todayCls + '">' +
+        '<div class="heat-date">' + pad2(dt.getDate()) + '/' + pad2(dt.getMonth() + 1) + '</div>' +
+        '<div class="heat-pct">' + pct + '%</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  html += '</div></div>';
+
+  // Desempenho individual nos últimos 28 dias
+  if (habits.length > 0) {
+    html += '<div class="panel">' +
+      '<h3 style="margin:0 0 12px 0; font-size:15px;">Desempenho por Hábito (28 dias)</h3>' +
+      '<div class="mini-bars">';
+
+    for (var hIdx = 0; hIdx < habits.length; hIdx++) {
+      var h = habits[hIdx];
+      var count28 = 0;
+      for (var d = 0; d < 28; d++) {
+        if (h.logs[addDaysISO(today, -d)]) count28++;
+      }
+      var pctH = Math.round((count28 / 28) * 100);
+      html += '<div class="mini-bar-row">' +
+        '<div class="flex-between" style="font-size:13px; font-weight:600; margin-bottom:4px;">' +
+          '<span>' + esc(h.emoji) + ' ' + esc(h.name) + '</span>' +
+          '<span style="color:var(--text-sub);">' + count28 + '/28 dias (' + pctH + '%)</span>' +
+        '</div>' +
+        '<div class="progress-track" style="margin-top:0;">' +
+          '<div class="progress-fill" style="width:' + pctH + '%; background-color:' + esc(h.color) + ';"></div>' +
+        '</div>' +
+      '</div>';
+    }
+    html += '</div></div>';
+  }
+
+  return html;
+}
+
+/* --- RENDER PRINCIPAL --- */
+function render() {
+  renderStats();
+  var area = document.getElementById('appArea');
+  if (currentView === 'week') {
+    area.innerHTML = renderWeekView();
+  } else {
+    area.innerHTML = renderHeatView();
+  }
+}
+
+/* --- MODAIS: CRIAR / EDITAR HÁBITO --- */
+function renderPickers() {
+  var eHtml = '';
+  for (var i = 0; i < EMOJIS.length; i++) {
+    var em = EMOJIS[i];
+    eHtml += '<button type="button" class="emoji-opt' + (em === pickedEmoji ? ' selected' : '') + '" onclick="pickEmoji(\'' + em + '\')">' + em + '</button>';
+  }
+  document.getElementById('emojiPicker').innerHTML = eHtml;
+
+  var cHtml = '';
+  for (var j = 0; j < COLORS.length; j++) {
+    var col = COLORS[j];
+    cHtml += '<button type="button" class="color-opt' + (col === pickedColor ? ' selected' : '') + '" style="background-color:' + col + ';" onclick="pickColor(\'' + col + '\')"></button>';
+  }
+  document.getElementById('colorPicker').innerHTML = cHtml;
+}
+
+function pickEmoji(em) {
+  pickedEmoji = em;
+  renderPickers();
+}
+
+function pickColor(col) {
+  pickedColor = col;
+  renderPickers();
+}
+
+function openHabitModal(id) {
+  editingId = id;
+  var delBtn = document.getElementById('btnDeleteHabit');
+  if (id) {
+    var found = null;
+    for (var i = 0; i < habits.length; i++) {
+      if (habits[i].id === id) { found = habits[i]; break; }
+    }
+    if (!found) return;
+    document.getElementById('habitModalTitle').textContent = 'Editar Hábito';
+    document.getElementById('hName').value = found.name;
+    pickedEmoji = found.emoji || EMOJIS[0];
+    pickedColor = found.color || COLORS[0];
+    delBtn.style.display = 'inline-block';
+  } else {
+    document.getElementById('habitModalTitle').textContent = 'Novo Hábito';
+    document.getElementById('hName').value = '';
+    pickedEmoji = EMOJIS[0];
+    pickedColor = COLORS[0];
+    delBtn.style.display = 'none';
+  }
+  renderPickers();
+  document.getElementById('backdrop').className = 'backdrop open';
+  document.getElementById('habitModal').className = 'modal open';
+}
+
+function saveHabitForm(ev) {
+  ev.preventDefault();
+  var name = document.getElementById('hName').value.replace(/^\s+|\s+$/g, '');
+  if (!name) return;
+
+  if (editingId) {
+    for (var i = 0; i < habits.length; i++) {
+      if (habits[i].id === editingId) {
+        habits[i].name = name;
+        habits[i].emoji = pickedEmoji;
+        habits[i].color = pickedColor;
+        break;
+      }
+    }
+    toast('Hábito atualizado!');
+  } else {
+    habits.push({
+      id: 'h_' + new Date().getTime(),
+      name: name,
+      emoji: pickedEmoji,
+      color: pickedColor,
+      logs: {}
+    });
+    toast('Novo hábito adicionado!');
+  }
+
+  saveData();
+  closeModals();
+  render();
+}
+
+function deleteEditingHabit() {
+  if (!editingId) return;
+  if (!confirm('Excluir este hábito e todo o histórico dele?')) return;
+  var next = [];
+  for (var i = 0; i < habits.length; i++) {
+    if (habits[i].id !== editingId) next.push(habits[i]);
+  }
+  habits = next;
+  saveData();
+  closeModals();
+  render();
+  toast('Hábito excluído.');
+}
+
+/* --- BACKUP & DADOS --- */
+function openDataModal() {
+  document.getElementById('backdrop').className = 'backdrop open';
+  document.getElementById('dataModal').className = 'modal open';
+}
+
+function closeModals() {
+  document.getElementById('backdrop').className = 'backdrop';
+  document.getElementById('habitModal').className = 'modal';
+  document.getElementById('dataModal').className = 'modal';
+}
+
+function exportJSON() {
+  var content = JSON.stringify({ app: 'LekosHabits', exportedAt: getTodayISO(), habits: habits }, null, 2);
+  var blob = new Blob([content], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'lekos-habits-' + getTodayISO() + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  toast('Backup JSON baixado!');
+}
+
+function restoreJSON(ev) {
+  var file = ev.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      var d = JSON.parse(e.target.result);
+      if (!d || !d.habits) throw new Error();
+      habits = d.habits;
+      saveData();
+      closeModals();
+      render();
+      toast('Backup restaurado!');
+    } catch (err) {
+      alert('Arquivo de backup inválido.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetAllData() {
+  if (!confirm('Tem certeza? Isso apagará todos os hábitos e históricos deste iPad.')) return;
+  habits = [];
+  saveData();
+  closeModals();
+  render();
+  toast('Dados apagados.');
+}
+
+/* --- INICIALIZAÇÃO --- */
+if (localStorage.getItem(KEYS.THEME) === 'light') {
+  document.documentElement.className = 'light';
+}
+document.getElementById('btnMute').textContent = isMuted ? 'Som: Off' : 'Som: On';
+loadData();
+render();
+</script>
+</body>
+</html>
